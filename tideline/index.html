@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>潮汐来信 · Tideline 海岸季刊</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="wave" viewBox="0 0 54 36">
+        <path d="M2 13C13 13 17 2 26 2s13 11 26 11M2 20C14 20 18 10 26 10s13 10 26 10M2 27C14 27 17 18 26 18s13 9 26 9M2 34C14 34 18 26 26 26s13 8 26 8" stroke-width="2.7"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 32 20"><path d="M1 10h29m-9-9 9 9-9 9"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16M4 20 20 4"/></symbol>
+    </defs>
+  </svg>
+  <main>
+    <section class="cover" id="cover" aria-label="本期封面">
+      <header>
+        <a href="#cover" class="brand" lang="en"><svg aria-hidden="true"><use href="#wave"/></svg>Tideline</a>
+        <button id="menu" aria-label="菜单" aria-expanded="false" aria-controls="nav"></button>
+        <nav id="nav" aria-label="主导航">
+          <a href="#cover" aria-current="page">本期封面</a>
+          <a href="#letters">海岸手记</a>
+          <button id="gallery">版画集</button>
+          <button aria-controls="intro">关于</button>
+        </nav>
+        <button id="sound" aria-pressed="false" aria-label="海浪声">
+          <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 10v4m4-8v12m4-15v18m4-13v8m4-11v14m4-17v20m4-15v10m4-7v4"/></svg>
+          海浪声<span>关</span>
+        </button>
+      </header>
+      <div class="title">
+        <p class="issue"><span lang="en">Vol. 01</span> &nbsp; / &nbsp; 夏日特辑</p>
+        <h1>潮汐来信</h1>
+        <p>沿着海岸，寄给远方的你三封信。</p>
+        <a class="read" href="#june">拆开来信<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="controls" aria-label="选择来信">
+        <button class="prev" aria-label="上一封信"><svg><use href="#arrow"/></svg></button>
+        <a class="letter" href="#june" aria-live="polite" aria-atomic="true">
+          <span class="date"></span>
+          <strong></strong>
+          <span class="excerpt"></span>
+          <img class="postage" alt="">
+          <svg class="stamp" viewBox="0 0 160 112" aria-hidden="true">
+          <circle cx="104" cy="56" r="53"/><circle cx="104" cy="56" r="37"/>
+          <path id="ring" d="M104 56m-41 0a41 41 0 1 1 82 0a41 41 0 1 1 -82 0" stroke="none"/>
+          <text><textPath href="#ring" textLength="256">TIDELINE JOURNAL · SUMMER 2026 · </textPath></text>
+          <use href="#wave" x="81" y="38" width="46" height="32"/>
+          <path d="M2 39q16-10 32 0t32 0M2 48q16-10 32 0t32 0M2 57q16-10 32 0t32 0"/>
+          </svg>
+        </a>
+        <button class="next" aria-label="下一封信"><svg><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+    <section id="letters" aria-labelledby="letters-heading">
+      <div class="heading">
+        <h2 id="letters-heading">海岸手记</h2>
+        <span lang="en">Letters from the Sea</span>
+      </div>
+      <article id="june">
+        <button class="photo" aria-label="放大灯塔与海鸥"><img src="assets/lantern.png" alt="灯塔与海鸥"></button>
+        <div>
+          <p class="folio" lang="en"><span>01</span>The Lighthouse</p>
+          <h3>等灯塔<span>熄灭</span></h3>
+          <p>你问我，白天的灯塔是什么样子。</p>
+          <p>天刚亮，我就沿着石阶爬上岬角。风很大，吹得人得侧着身子走。我找了一块背风的石头坐下，想看清灯塔熄灭的那一刻。</p>
+          <p>后来，三只海鸥从眼前掠过。等我再回头，塔顶已经和白昼融在了一起。</p>
+          <p class="date"><span>第一封 &nbsp; / &nbsp; </span>六月十二日 · 晴</p>
+        </div>
+      </article>
+      <article id="july">
+        <button class="photo" aria-label="放大海湾白帆"><img src="assets/voyage.png" alt="海湾白帆"></button>
+        <div>
+          <p class="folio" lang="en"><span>02</span>A Sail’s Passage</p>
+          <h3>一帆的时间</h3>
+          <p>午后，渡口的钟停了。</p>
+          <p>等船的人各自找了块阴凉，我坐在长椅上，看一面白帆从一座岛慢慢挪向另一座岛。</p>
+          <p>起先我还在心里替它使劲。后来靠着椅背睡着了，醒来时，它才刚刚越过山尖。</p>
+          <p>要是你也在，我们正好能用这段时间，下完上回那盘棋。</p>
+          <p class="date"><span>第二封 &nbsp; / &nbsp; </span>七月廿三日 · 微风</p>
+        </div>
+      </article>
+      <article id="august">
+        <figure class="pool">
+          <button class="photo" aria-label="查看完整潮池版画"><img src="assets/pool.png" alt="潮池与蓝玻璃"></button>
+          <figcaption>
+            <strong>潮池拾遗</strong>
+            <span class="detail-count">01 / 04</span>
+            <div class="details" role="group" aria-label="切换潮池细节">
+              <button aria-pressed="true" style="--zoom: 1; --focus: 50% 50%" data-note="潮水退去，留下了一小片海。">全景</button>
+              <button aria-pressed="false" style="--zoom: 1.5; --focus: 88% 42%" data-note="从中央到腕尖，白点连成了虚线。">海星</button>
+              <button aria-pressed="false" style="--zoom: 2.7; --focus: 18% 26%" data-note="顺着螺纹，数一数蓝白相间的圈。">海螺</button>
+              <button aria-pressed="false" style="--zoom: 3.6; --focus: 31% 76%" data-note="信封里鼓起的小角，就藏着它。">蓝玻璃</button>
+            </div>
+            <p aria-live="polite">潮水退去，留下了一小片海。</p>
+          </figcaption>
+        </figure>
+        <div>
+          <p class="folio" lang="en"><span>03</span>The Ebb Tide</p>
+          <h3>沿着<span>退潮的线</span></h3>
+          <p>今天走到了沙滩的尽头。</p>
+          <p>退潮以后，礁石间露出好几个小水洼，每一个里面都养着一朵云。</p>
+          <p>我捡到一枚边缘磨圆的蓝玻璃。隔着它看远山，山又往后退了一层。把它装进信封的时候，纸面鼓起了一个小小的角。</p>
+          <p class="date"><span>第三封 &nbsp; / &nbsp; </span>八月三十日 · 多云</p>
+        </div>
+        <p class="postscript">收到信，记得对着光看。</p>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <div class="colophon">
+      <div>
+        <a href="#cover" class="brand" lang="en"><svg aria-hidden="true"><use href="#wave"/></svg>Tideline</a>
+        <p>海岸季刊 · 夏日特辑</p>
+        <small lang="en">Vol. 01 &nbsp; / &nbsp; Summer 2026 &nbsp; ©&nbsp;Tideline</small>
+      </div>
+      <div>
+        <strong><span lang="en">Letters</span>本期来信</strong>
+        <a href="#june">等灯塔熄灭</a>
+        <a href="#july">一帆的时间</a>
+        <a href="#august">沿着退潮的线</a>
+      </div>
+      <div class="prints">
+        <strong><span lang="en">Gallery</span>海岸版画</strong>
+        <button>灯塔与海鸥</button>
+        <button>海湾白帆</button>
+        <button>潮池与蓝玻璃</button>
+      </div>
+      <div>
+        <strong><span lang="en">Journal</span>关于刊物</strong>
+        <a href="#letters">海岸手记</a>
+        <button aria-controls="intro">关于本刊</button>
+        <a href="#cover">回到封面 ↑</a>
+      </div>
+    </div>
+  </footer>
+  <dialog id="viewer" aria-label="版画集">
+    <button class="close" aria-label="关闭版画集"><svg><use href="#close"/></svg></button>
+    <img alt="">
+    <div class="controls">
+      <button class="prev" aria-label="上一张版画"><svg><use href="#arrow"/></svg></button>
+      <span aria-live="polite"></span>
+      <button class="next" aria-label="下一张版画"><svg><use href="#arrow"/></svg></button>
+    </div>
+  </dialog>
+  <dialog id="intro" aria-labelledby="intro-title">
+    <button class="close" aria-label="关闭关于"><svg><use href="#close"/></svg></button>
+    <svg class="mark" aria-hidden="true"><use href="#wave"/></svg>
+    <h2 id="intro-title">关于 Tideline</h2>
+    <p>《潮汐来信》是 Tideline 海岸季刊的第一期。这个夏天，我们从岬角出发，经过渡口，走到沙滩尽头。沿途写下的三封信，寄给住在内陆的你。</p>
+    <p>本期为虚构创作。插图由 AI 模拟蓝晒与木刻版画的质感，海浪声由浏览器合成。</p>
+  </dialog>
+</body>
+</html>

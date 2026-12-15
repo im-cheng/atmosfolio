@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2172 724" preserveAspectRatio="none"
+     fill="none" stroke="#fffef7" stroke-linecap="round">
+  <defs>
+    <clipPath id="water">
+      <path d="M-40 440 L1980 416 2055 343 2120 255 2220 212 V800 H-40 Z"/>
+    </clipPath>
+    <path id="crest" d="M-40 720 Q70 618 158 611 T282 626 C350 664 455 735 555 667
+      S680 520 813 547 S949 625 1083 585 C1155 564 1159 578 1202 527
+      S1353 467 1405 524 S1597 603 1684 521 S1832 476 1920 480
+      Q2020 481 2074 376 T2220 310 V-80 H-40 Z"/>
+    <path id="channel" d="M-30 773 Q194 630 279 655 T463 710 Q546 704 627 640
+      C706 587 760 735 869 657 S1036 668 1155 648 S1281 586 1364 566
+      C1451 545 1454 670 1597 636 S1710 564 1802 607 S1921 633 1989 573 S2126 562 2220 459"/>
+    <path id="near" d="M879 766 C1013 748 1002 654 1127 651 S1224 731 1369 724
+      C1451 720 1497 658 1572 668 S1651 715 1755 678 S1856 734 1969 612
+      Q2024 554 2072 565 T2220 522"/>
+  </defs>
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="-9 -24;12 20;-9 -24"
+      dur="6s" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" repeatCount="indefinite"/>
+    <use href="#crest" fill="white" stroke="none" clip-path="url(#water)">
+      <animate attributeName="opacity" values=".08;.51;.08" dur="6s" repeatCount="indefinite"/>
+    </use>
+    <use href="#crest" stroke-width="15" opacity=".29" stroke-dasharray="11 9 2 7 22 93 1 17 4 64 39 91">
+      <animate attributeName="stroke-dashoffset" from="0" to="360" dur="9s" repeatCount="indefinite"/>
+    </use>
+    <use href="#crest" stroke-width="5" opacity=".81" stroke-dasharray="2 8 1 14 12 6 9 5 1 46 3 93">
+      <animate attributeName="stroke-dashoffset" from="0" to="200" dur="4s" repeatCount="indefinite"/>
+    </use>
+  </g>
+  <use href="#channel" stroke-width="3" opacity=".75" stroke-dasharray="42 15 1 5 8 62 24 83">
+    <animate attributeName="stroke-dashoffset" from="0" to="-240" dur="6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values=".2;.85;.2" dur="4s" repeatCount="indefinite"/>
+  </use>
+  <use href="#near" stroke-width="4" opacity=".74" stroke-dasharray="4 9 13 36 8 8 1 10 3 88">
+    <animate attributeName="stroke-dashoffset" from="0" to="180" dur="3s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="translate" values="0 5;0 -12;0 5"
+      dur="4s" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" repeatCount="indefinite"/>
+  </use>
+</svg>
