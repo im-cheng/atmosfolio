@@ -8,7 +8,11 @@
 
 > 沿着海岸，寄给远方的你三封信。
 
-![《潮汐来信》夏日特辑封面，灯塔立在岬角上，蓝白浪花掩住了信纸下沿](./previews/tideline.jpg)
+**[在线体验《潮汐来信》 ↗][tideline-live]**
+
+[![《潮汐来信》夏日特辑封面，灯塔立在岬角上，蓝白浪花掩住了信纸下沿](./previews/tideline.jpg)][tideline-live]
+
+[tideline-live]: https://atmosfolio-tideline.vercel.app/
 
 《潮汐来信》是一本虚构的海岸季刊。夏日特辑从六月的岬角出发，经过七月的渡口，最后停在八月退潮后的岩池边。
 
