@@ -1,0 +1,62 @@
+/* Feather the moving cloud patches before they reach the silhouettes. */
+@keyframes cloud-drift {
+  from { translate: calc(-1 * var(--drift)) .65%; }
+  to { translate: var(--drift) 0; }
+}
+.mist::before, .photo span::after, .still picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: cloud-drift var(--duration, 20s) ease-in-out -6s infinite alternate;
+}
+
+.sky { overflow: clip; }
+.sky .mist {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  --drift: 3.6%;
+  mask-image: radial-gradient(ellipse 18% 20% at 54% 94%, black 48%, transparent),
+              radial-gradient(ellipse 13% 12% at 17% 95%, black 30%, transparent);
+  transition: opacity .56s, filter .56s;
+}
+.sky .mist::before { background: url(assets/sky.png) center / 100% 100%; }
+#studio[data-look="dawn"] .mist { opacity: .52; }
+#studio[data-look="noon"] .mist { filter: saturate(.76) brightness(1.08); }
+#studio[data-look="studio"] .mist { filter: grayscale(1) contrast(1.14); }
+@media (max-aspect-ratio: 8/5) {
+  .sky .mist { left: auto; aspect-ratio: 1586 / 992; }
+}
+
+.hand.mist {
+  aspect-ratio: 1586 / 992;
+  --drift: 4.2%;
+  --duration: 24s;
+  mask-image: radial-gradient(ellipse 44% 20% at 54% 86%, black 54%, transparent),
+              radial-gradient(ellipse 18% 15% at 81% 82%, black 36%, transparent);
+}
+.hand.mist::before { background: url(assets/hand.png) center / cover; }
+
+.photo span::after {
+  background: inherit;
+  --duration: 16s;
+  --drift: 1.7%;
+  mask-image: radial-gradient(ellipse 10% 12% at 28% 63%, black 45%, transparent),
+              radial-gradient(ellipse 2.5% 9% at 56% 59%, black 35%, transparent);
+}
+@media (max-width: 540px) {
+  .photo span::after {
+    mask-image: radial-gradient(ellipse 15% 14% at 18% 63%, black 45%, transparent),
+                radial-gradient(ellipse 4% 9% at 59% 59%, black 35%, transparent);
+  }
+}
+
+.still picture::after {
+  --drift: 1.9%;
+  --duration: 18s;
+  background: url(assets/golden-hour.png) center / cover;
+  mask-image: radial-gradient(ellipse 12% 9% at 15% 43%, black 40%, transparent),
+              radial-gradient(ellipse 5% 4% at 93% 52%, black 25%, transparent);
+}
+.still span picture::after { background-image: url(assets/blue-hour.png); }

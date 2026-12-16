@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helios · Shape the light</title>
+<meta name="description" content="Explore direction, intensity and color temperature in a hands-on lighting studio for marble sculpture.">
+<link rel="stylesheet" href="style.css">
+<script defer src="main.js"></script>
+<link rel="stylesheet" href="clouds.css" media="(prefers-reduced-motion: no-preference)">
+<body id="top">
+<main>
+  <section id="studio" aria-labelledby="title">
+    <div class="sky" aria-hidden="true">
+      <img src="assets/sky.png" fetchpriority="high" alt="">
+      <img class="normals" src="assets/normals.png" alt="">
+      <div class="mist"></div>
+      <svg width="0" height="0">
+        <filter id="lighting" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feColorMatrix id="matrix" type="matrix"/>
+        </filter>
+        <filter id="stone" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency=".44" numOctaves="3"/>
+          <feColorMatrix type="saturate" values="0"/>
+          <feComposite in2="SourceGraphic" operator="in"/>
+          <feComposite in2="SourceGraphic" operator="arithmetic" k2=".15" k3=".85"/>
+        </filter>
+      </svg>
+    </div>
+    <header class="bar">
+      <a class="brand" href="#top"><i aria-hidden="true"></i>Helios</a>
+      <nav aria-label="Main">
+        <a href="#studio">Studio</a><a href="#presets">Presets</a><a href="#learn">Learn</a><a href="#materials">Materials</a>
+      </nav>
+      <div class="actions">
+        <button id="account">Sign in</button>
+        <button class="pill launch">Open studio ↗</button>
+      </div>
+    </header>
+    <div class="headline">
+      <h1 id="title">Shape the light.</h1>
+      <p>Move the light and watch the shadows change.</p>
+    </div>
+    <div class="dial" role="slider" aria-label="Light direction" aria-valuemin="0" aria-valuemax="359" aria-valuenow="135" tabindex="0">
+      <div class="sphere"></div>
+      <div class="orbit"></div>
+      <div class="sun"></div>
+    </div>
+    <div class="sliders">
+      <div>
+        <label for="power">Intensity <output id="intensity-value" for="power">75%</output></label>
+        <input type="range" id="power" value="75">
+      </div>
+      <div>
+        <label for="kelvin">Temperature <output id="kelvin-value" for="kelvin">3500 K</output></label>
+        <input type="range" id="kelvin" min="2000" max="7000" step="50" value="3500">
+      </div>
+    </div>
+    <div class="looks" role="group" aria-label="Studio presets">
+      <button data-look="dawn">Dawn</button>
+      <button data-look="noon">Noon</button>
+      <button data-look="golden" aria-pressed="true">Golden hour</button>
+      <button data-look="studio">Studio</button>
+    </div>
+  </section>
+  <section id="presets" lang="en" aria-labelledby="preset-title">
+    <div class="viewer">
+      <h2 id="preset-title">Lighting presets</h2>
+      <button type="button" aria-label="Previous preset" data-step="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+      </button>
+      <button type="button" aria-label="Next preset" data-step="1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+      </button>
+    </div>
+    <div class="photo" role="img" aria-label="Marble colonnade at dawn" aria-describedby="observation">
+      <span class="visible"></span><span></span><span></span><span></span>
+    </div>
+    <div class="choices" role="group" aria-label="Lighting presets">
+      <label>
+        <input type="radio" name="light" checked data-note="Long, soft shadows stretch across the marble.">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17h20M6 21h12M6 17a6 6 0 0 1 12 0M12 8V2m-3 3 3-3 3 3M4 9l2 2m14-2-2 2"/></svg>
+        Dawn
+      </label>
+      <label>
+        <input type="radio" name="light" data-note="Short shadows hug the bases of the columns.">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+        Noon
+      </label>
+      <label>
+        <input type="radio" name="light" data-note="Strips of gold cut across the cool stone floor.">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17h20M6 21h12M6 17a6 6 0 0 1 12 0M12 2v6M9 5l3 3 3-3M4 9l2 2m14-2-2 2"/></svg>
+        Golden hour
+      </label>
+      <label>
+        <input type="radio" name="light" data-note="Side light picks out each groove in the stone.">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>
+        Studio
+      </label>
+    </div>
+    <p id="observation" aria-live="polite">Long, soft shadows stretch across the marble.</p>
+  </section>
+  <section id="learn" lang="en" aria-labelledby="guide-title">
+    <button type="button" class="detail" aria-label="Zoom in on the brow">
+      <img src="assets/portrait.png" loading="lazy" width="1122" height="1402" alt="Marble portrait with a lowered gaze, lit from the right.">
+    </button>
+    <div class="guide">
+      <div class="kicker"><i aria-hidden="true"></i> Lighting guide</div>
+      <h2 id="guide-title">Read the shadows.</h2>
+      <p class="hint">Choose a study to look closer.</p>
+      <details name="lesson" id="direction">
+        <summary>Direction</summary>
+        <p>Light from the right catches the eyelid. Just above it, the brow casts a curved shadow.</p>
+      </details>
+      <details name="lesson" id="intensity">
+        <summary>Intensity</summary>
+        <p>Look at the crest of each curl. The ridges catch bright light while the grooves fall into shadow.</p>
+      </details>
+      <details name="lesson" id="temperature">
+        <summary>Temperature</summary>
+        <p>Follow the cheek from the nose toward the ear. Warm sunlight gives way to cool light from the sky.</p>
+      </details>
+    </div>
+  </section>
+  <section id="materials" aria-labelledby="materials-title">
+    <div class="study-heading">
+      <div class="kicker"><i aria-hidden="true"></i> Material study</div>
+      <h2 id="materials-title">One light.<br>Many surfaces.</h2>
+      <p id="material-note">Drag to see how dusk changes bronze, glass and marble.</p>
+      <div class="material-controls">
+        <div class="spheres" role="group" aria-label="Focus on a sphere">
+          <button type="button" data-focus="glass" aria-pressed="false">Glass</button>
+          <button type="button" data-focus="bronze" aria-pressed="false">Bronze</button>
+        </div>
+        <input type="range" id="light-split" aria-label="Compare golden hour and blue hour" aria-describedby="material-note" min="0" max="100" value="0" step="0.1">
+        <div class="hours" aria-hidden="true">
+          <span>
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+            Golden hour
+          </span>
+          <span>
+            Blue hour
+            <svg viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/><path d="M17 3v6m-3-3h6"/></svg>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="still">
+      <picture><img src="assets/golden-hour.png" alt="A glass sphere reflects an inverted temple beside a bronze sphere on a marble terrace." draggable="false"></picture>
+      <span><picture><img src="assets/blue-hour.png" alt="" draggable="false"></picture></span>
+    </div>
+  </section>
+  <script>
+    const split = document.querySelector('#light-split')
+    const still = document.querySelector('.still')
+    const materialNote = document.querySelector('#material-note')
+    const intro = materialNote.textContent
+    function compareLight() {
+      const blue = split.valueAsNumber
+      still.style.setProperty('--split', blue + '%')
+      split.setAttribute('aria-valuetext', blue + '% blue hour')
+      const caption = still.dataset.focus === 'glass' ? 'See the inverted temple. Select Glass again to zoom out.'
+        : still.dataset.focus === 'bronze' ? 'Trace the glint. Select Bronze again to zoom out.'
+        : blue === 0 ? intro
+        : blue < 30 ? 'Watch the warm highlight on the bronze turn silver.'
+        : blue < 64 ? 'Notice the upside-down temple inside the glass sphere.'
+        : 'Follow the golden streaks as they fade across the marble.'
+      if (materialNote.textContent !== caption) materialNote.textContent = caption
+    }
+    const spheres = document.querySelectorAll('.spheres button')
+    spheres.forEach(button => {
+      button.onclick = () => {
+        const focus = button.dataset.focus
+        still.dataset.focus = still.dataset.focus === focus ? '' : focus
+        spheres.forEach(item => item.setAttribute('aria-pressed', item.dataset.focus === still.dataset.focus))
+        compareLight()
+      }
+    })
+    split.oninput = compareLight
+    window.addEventListener('pageshow', compareLight)
+  </script>
+</main>
+<footer>
+  <svg class="hand" viewBox="0 0 1586 992" aria-hidden="true">
+    <defs>
+      <filter id="feather"><feGaussianBlur stdDeviation="2.5"/></filter>
+      <mask id="orb-mask" maskUnits="userSpaceOnUse" x="430" y="300" width="270" height="170">
+        <path fill="white" filter="url(#feather)" d="M445 317H683V440Q625 454 550 465L458 413Z"/>
+      </mask>
+    </defs>
+    <image id="sunset" href="assets/hand.png" width="1586" height="992"/>
+    <g class="levitating">
+      <use href="#sunset" mask="url(#orb-mask)"/>
+      <path class="glint" pathLength="100" d="M592 373C631 391 661 414 656 427C649 446 589 437 521 406C485 389 457 366 464 354C471 340 506 344 547 356"/>
+    </g>
+  </svg>
+  <div class="hand mist" aria-hidden="true"></div>
+  <div class="closing">
+    <h2>Find your light.</h2>
+    <button class="pill launch">Open studio ↗</button>
+  </div>
+  <div class="bar">
+    <a class="brand" href="#top"><i aria-hidden="true"></i>Helios</a>
+    <nav aria-label="Footer">
+      <a href="#studio">Studio</a><a href="#presets">Presets</a><a href="#learn">Learn</a><a href="#materials">Materials</a>
+    </nav>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+<dialog aria-labelledby="local-title">
+  <form method="dialog">
+    <button class="dismiss" aria-label="Close">×</button>
+    <h2 id="local-title">Your studio</h2>
+    <p>Use a local profile to remember your lighting settings in this browser. No cloud account is connected.</p>
+    <button class="pill" value="save">Continue locally</button>
+  </form>
+</dialog>
+</body>
+</html>
